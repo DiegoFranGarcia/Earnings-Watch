@@ -236,3 +236,22 @@ vulnerabilities:
       - pkg:deb/debian/libpam0g
     statement: "Airflow image; pam_namespace is in no PAM stack, so the module is never loaded."
     expired_at: 2026-12-15
+
+  # OpenSSL in the Postgres image: two denial-of-service flaws in OpenSSL's QUIC stack (unbounded
+  # frame queueing, and a memory leak in QUIC stream handling), fixed in Debian by
+  # 3.5.10-1~deb13u1. Postgres speaks TLS over TCP only and has no QUIC, and compose publishes no
+  # Postgres port. Dependabot proposes the postgres build with the fix once it is 14 days old.
+  - id: CVE-2026-107494
+    purls:
+      - pkg:deb/debian/libssl3t64
+      - pkg:deb/debian/openssl
+      - pkg:deb/debian/openssl-provider-legacy
+    statement: "Postgres image; QUIC only, and Postgres has no QUIC (TLS over TCP, no published port)."
+    expired_at: 2027-03-04
+  - id: CVE-2026-124709
+    purls:
+      - pkg:deb/debian/libssl3t64
+      - pkg:deb/debian/openssl
+      - pkg:deb/debian/openssl-provider-legacy
+    statement: "Postgres image; QUIC only, and Postgres has no QUIC (TLS over TCP, no published port)."
+    expired_at: 2027-03-04
