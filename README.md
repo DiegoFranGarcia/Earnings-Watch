@@ -22,13 +22,6 @@ and SQL you can run against the data in your browser), and the
 [dbt docs](https://diegofrangarcia.github.io/Earnings-Watch/dbt-docs/), every model, column and
 test with the lineage graph.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/overview-dark.png">
-  <img alt="The EarningsWatch overview: companies whose trailing-year net income rose while operating cash flow did not, largest gap first" src="docs/images/overview-light.png">
-</picture>
-
-*The overview, 2026-11-28.*
-
 ## What it found
 
 - **Earnings quality:** trailing-twelve-month income rising while cash does not, with accruals
@@ -146,13 +139,6 @@ and verified live. A daily fallback deploys the latest export even if that trigg
 **The record.** The [Pipeline page](https://diegofrangarcia.github.io/Earnings-Watch/pipeline/)
 shows every morning since November 19, 2026: on time, late, held back by a failing check, or
 failed, from the pipeline's own task history. It also lists every incident and drill.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/pipeline-dark.png">
-  <img alt="The Pipeline page: a calendar of every morning by state, the on-time share, the times it held itself back, and the average cost per run" src="docs/images/pipeline-light.png">
-</picture>
-
-*The Pipeline page, 2026-11-28.*
 
 **When things went wrong,** each with a write-up:
 
