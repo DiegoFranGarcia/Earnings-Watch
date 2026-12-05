@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "run_id": "asset_triggered__2026-12-05T06:08:04.270549+00:00_KUwpKlbK",
+  "exported_at": "2026-12-05T06:08:45+00:00",
+  "release": "097040011808.dkr.ecr.us-east-1.amazonaws.com/earnings-watch-dev/airflow:c326af2b7dc1",
+  "folder": "exports/site/runs/asset_triggered__2026-12-05T06_08_04.270549_00_00_KUwpKlbK",
+  "files": [
+    {
+      "name": "dbt-docs.html",
+      "bytes": 3618142,
+      "sha256": "a670e9177aa27cee3cc3dd3ad2fac4b1cb4c5b060d7851d816be4fb937e8b07b",
+      "key": "exports/site/runs/asset_triggered__2026-12-05T06_08_04.270549_00_00_KUwpKlbK/dbt-docs.html"
+    },
+    {
+      "name": "export_screener.parquet",
+      "bytes": 404468,
+      "sha256": "cdae286e16129d1f9cbe892f61df67a15fa130475df5f3321b3713cda65fac07",
+      "rows": 7055,
+      "key": "exports/site/runs/asset_triggered__2026-12-05T06_08_04.270549_00_00_KUwpKlbK/export_screener.parquet"
+    },
+    {
+      "name": "export_company_quarters.parquet",
+      "bytes": 4121953,
+      "sha256": "094fd49de822531e0d68a70e578ea507803d29df6a5810720c20a4b557da90cf",
+      "rows": 135191,
+      "key": "exports/site/runs/asset_triggered__2026-12-05T06_08_04.270549_00_00_KUwpKlbK/export_company_quarters.parquet"
+    },
+    {
+      "name": "export_company_history.parquet",
+      "bytes": 558959,
+      "sha256": "6443d41db3513f11f5791f304a12bd61a059ab0859d962aee5ea9b16134d4fd2",
+      "rows": 12383,
+      "key": "exports/site/runs/asset_triggered__2026-12-05T06_08_04.270549_00_00_KUwpKlbK/export_company_history.parquet"
+    },
+    {
+      "name": "export_restatements_by_year.parquet",
+      "bytes": 27560,
+      "sha256": "0423afbe9bdc3bc73ef57cc6415a792f9c6ef14752950f05c6d0aff25b036f94",
+      "rows": 522,
+      "key": "exports/site/runs/asset_triggered__2026-12-05T06_08_04.270549_00_00_KUwpKlbK/export_restatements_by_year.parquet"
+    },
+    {
+      "name": "export_restatements_largest.parquet",
+      "bytes": 94416,
+      "sha256": "f5e07a64a92b03eaea25c6940032e2f299e66ea86bbf57395a1b391f6b0c1317",
+      "rows": 994,
+      "key": "exports/site/runs/asset_triggered__2026-12-05T06_08_04.270549_00_00_KUwpKlbK/export_restatements_largest.parquet"
+    },
+    {
+      "name": "export_filing_timeliness.parquet",
+      "bytes": 15026,
+      "sha256": "1dc8da7278c0ca1a5d77740975c7cc06769b0b53f14321835bcba6769c33b9ba",
+      "rows": 113,
+      "key": "exports/site/runs/asset_triggered__2026-12-05T06_08_04.270549_00_00_KUwpKlbK/export_filing_timeliness.parquet"
+    },
+    {
+      "name": "export_pipeline_health.parquet",
+      "bytes": 12359,
+      "sha256": "270b5650767c5356438dfee658e7da01323d28d1887645c8fb018c485266c399",
+      "rows": 16,
+      "key": "exports/site/runs/asset_triggered__2026-12-05T06_08_04.270549_00_00_KUwpKlbK/export_pipeline_health.parquet"
+    }
+  ]
+}

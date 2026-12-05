@@ -3,11 +3,16 @@ repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
+      # The pipeline's final export is kept byte for byte (ADR 21): a fixed file would no longer
+      # match its manifest, and its tables are larger than any fixture.
       - id: trailing-whitespace
+        exclude: ^archive/final-export/
       - id: end-of-file-fixer
+        exclude: ^archive/final-export/
       - id: check-yaml
       - id: check-added-large-files
-        args: ["--maxkb=500"]  # fixtures stay a few KB; real SEC files live in S3
+        args: ["--maxkb=500"]  # fixtures stay a few KB; real SEC files lived in S3
+        exclude: ^archive/final-export/
       - id: detect-private-key
 
   - repo: https://github.com/astral-sh/ruff-pre-commit

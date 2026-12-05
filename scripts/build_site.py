@@ -16,8 +16,13 @@ fonts). The app may not replace a file of the export, nor the export a page of t
 Anything unexpected (a file the layout does not know, a hash that does not match, a key outside
 the export's folder, a missing table) stops the build, and the site stays as it was.
 
+Since the pipeline was shut down (2026-12-05), the site is built from its final export, kept in
+the repository (archive/final-export: the run's manifest.json and every file it lists) and read
+with --archive instead of S3. The checks are the same: each file must match its manifest.
+
 Standard library only: it runs on a bare GitHub runner, with the AWS CLI for downloads.
 
+    python3 scripts/build_site.py --archive archive/final-export --out _site
     python3 scripts/build_site.py --bucket <lake> --out _site [--export exports/site/runs/<run>]
     (cd site && EW_DATA_DIR=../_site npm run build)
     python3 scripts/build_site.py --add-app site/build --out _site
@@ -76,6 +81,24 @@ def aws_download(bucket: str, key: str, dest: Path) -> None:
         ["aws", "s3", "cp", "--only-show-errors", f"s3://{bucket}/{key}", str(dest)],  # noqa: S607
         check=True,
     )
+
+
+def archive_download(root: Path) -> Download:
+    """Reads an export kept in a folder: its manifest.json, and each file it lists by name.
+
+    The pointer and the run's own manifest are the same document (site_export.publish), so both
+    are read from manifest.json. Any other key is a file of the export: check_manifest has already
+    checked that it is <folder>/<name> with a plain name, so only the name is used.
+    """
+
+    def download(_bucket: str, key: str, dest: Path) -> None:
+        name = "manifest.json" if key == POINTER_KEY else key.rsplit("/", 1)[-1]
+        source = root / name
+        if not source.is_file():
+            raise BadExport(f"{root} has no {name}")
+        shutil.copyfile(source, dest)
+
+    return download
 
 
 def manifest_key(export: str) -> str:
@@ -199,6 +222,9 @@ def add_app(app: Path, out: Path) -> int:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Build the site from one export.")
     parser.add_argument("--bucket", help="the lake bucket")
+    parser.add_argument(
+        "--archive", type=Path, metavar="DIR", help="instead of S3: an export kept in a folder"
+    )
     parser.add_argument("--export", default="", help="exports/site/runs/<run>; empty: latest")
     parser.add_argument("--out", default="_site", type=Path)
     parser.add_argument(
@@ -213,10 +239,15 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         print(f"Added the app's {copied} files beside the export in {args.out}.")
         return 0
-    if not args.bucket:
-        parser.error("--bucket is required to build from an export")
+    if args.archive and (args.bucket or args.export):
+        parser.error("--archive builds from the kept export alone: no --bucket or --export")
+    if not (args.bucket or args.archive):
+        parser.error("--bucket or --archive is required to build from an export")
     try:
-        manifest = build(args.bucket, args.export, args.out)
+        if args.archive:
+            manifest = build("", "", args.out, download=archive_download(args.archive))
+        else:
+            manifest = build(args.bucket, args.export, args.out)
     except BadExport as exc:
         print(f"NOT DEPLOYED: {exc}", file=sys.stderr)
         return 1
