@@ -2,7 +2,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
-  EVENTS, FAULT_DRILLS, RETIRED_ON, STATES, longDate, months, statusLine, summarize, tense, times, toDays,
+  EVENTS, FAULT_DRILLS, RETIRED_ON, STATES, dateRange, longDate, months, statusLine, summarize, tense, times,
+  toDays,
 } from "#lib/pipeline.js";
 
 /** @param {string} day @param {string} state @param {Record<string, any>} [over] */
@@ -84,20 +85,21 @@ test("an empty record has no numbers rather than zeros", () => {
 
 test("the status line, running and after shutdown, with absolute dates only", () => {
   assert.equal(
-    statusLine("2026-11-19", null),
+    statusLine("2026-11-19", "2026-12-04", null),
     "Runs every business-day morning. Complete record since November 19, 2026.",
   );
   assert.equal(
-    statusLine("2026-11-19", "2027-02-26"),
-    "Ran every business-day morning until February 26, 2027. Complete record from November 19, 2026.",
+    statusLine("2026-11-19", "2026-12-04", "2026-12-05"),
+    "Ran every business-day morning until December 5, 2026. Complete record from November 19 to December 4, 2026.",
   );
+  assert.equal(dateRange("2026-11-19", "2027-02-25"), "November 19, 2026 to February 25, 2027");
   assert.equal(tense("costs", "cost", null), "costs");
   assert.equal(tense("costs", "cost", "2027-02-26"), "cost");
   assert.equal(longDate("2026-01-05"), "January 5, 2026");
 });
 
-test("the setting ships switched on: the pipeline is running", () => {
-  assert.equal(RETIRED_ON, null);
+test("the pipeline was shut down after its morning of December 5, 2026 (ADR 21)", () => {
+  assert.equal(RETIRED_ON, "2026-12-05");
 });
 
 test("once, twice, n times", () => {

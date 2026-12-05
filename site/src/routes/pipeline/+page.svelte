@@ -6,8 +6,8 @@
   import PipelineCalendar from "#lib/components/PipelineCalendar.svelte";
   import PipelineDiagram from "#lib/components/PipelineDiagram.svelte";
   import {
-    ALSO_COVERED, COST_COVERS, EVENTS, FAULT_DRILLS, RETIRED_ON, STATES, longDate, stateLabel, statusLine,
-    tense, times,
+    ALSO_COVERED, COST_COVERS, EVENTS, FAULT_DRILLS, RETIRED_ON, STATES, dateRange, longDate, stateLabel,
+    statusLine, tense, times,
   } from "#lib/pipeline.js";
 
   let { data } = $props();
@@ -17,14 +17,14 @@
 
 <svelte:head>
   <title>Pipeline: EarningsWatch</title>
-  <meta name="description" content="The EarningsWatch pipeline's complete record: every morning since it began, how often it exported on time, when it stopped itself rather than publish, and what it costs." />
+  <meta name="description" content="The EarningsWatch pipeline's complete record: every morning since it began, how often it exported on time, when it stopped itself rather than publish, and what it {tense("costs", "cost")}." />
 </svelte:head>
 
 <main>
   <section class="hero">
     <h1>The pipeline's record</h1>
     {#if s.first}
-      <p class="status" data-testid="status">{statusLine(s.first, RETIRED_ON)}</p>
+      <p class="status" data-testid="status">{statusLine(s.first, s.last ?? s.first, RETIRED_ON)}</p>
     {:else}
       <p class="status" data-testid="status">No days recorded yet.</p>
     {/if}
@@ -128,9 +128,14 @@
       </dd>
       <dt>Dates and times</dt>
       <dd>
-        Every day is a UTC day. The record runs from {s.first ? longDate(s.first) : "its first day"}
-        to the day before the site's latest export; a day's state is final once the next morning's
-        run has recorded it.
+        {#if RETIRED_ON && s.first && s.last}
+          Every day is a UTC day. The record runs from {dateRange(s.first, s.last)}. Each export records
+          the days before it, so the pipeline's last morning, {longDate(RETIRED_ON)}, is not in it.
+        {:else}
+          Every day is a UTC day. The record runs from {s.first ? longDate(s.first) : "its first day"}
+          to the day before the site's latest export; a day's state is final once the next morning's
+          run has recorded it.
+        {/if}
       </dd>
     </dl>
   </section>

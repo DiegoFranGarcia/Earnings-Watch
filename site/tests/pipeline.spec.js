@@ -9,15 +9,15 @@ test("without JavaScript: the status, the three numbers, the calendar and the ta
   const page = await context.newPage();
   await page.goto("http://localhost:4173/Earnings-Watch/pipeline/");
   await expect(page.getByTestId("status")).toHaveText(
-    "Runs every business-day morning. Complete record since September 1, 2026.",
+    "Ran every business-day morning until December 5, 2026. Complete record from September 1 to November 18, 2026.",
   );
   await expect(page.getByTestId("on-time")).toHaveText("89%");
   await expect(page.locator(".fig").first()).toContainText("on 48 of 54 mornings a run was due");
   await expect(page.getByTestId("held")).toHaveText("2");
-  await expect(page.locator(".fig").nth(1)).toContainText("held back its export twice");
+  await expect(page.locator(".fig").nth(1)).toContainText("Held back its export twice");
   await expect(page.locator(".fig").nth(1)).toContainText("3 fault drills");
   await expect(page.getByTestId("per-run")).toHaveText("$0.05");
-  await expect(page.locator(".fig").nth(2)).toContainText("Costs about $1.08 a month.");
+  await expect(page.locator(".fig").nth(2)).toContainText("Cost about $1.08 a month.");
   // One cell per recorded day, each naming its day and state; days outside the record are blank.
   const cells = page.getByTestId("calendar").locator("button");
   await expect(cells).toHaveCount(79);
@@ -71,4 +71,15 @@ test("the overview's cost is the same average, since the record began", async ({
   await expect(tile.locator(".v")).toHaveText("$0.05");
   await tile.getByRole("link", { name: "what it covers" }).click();
   await expect(page).toHaveURL(/\/pipeline\/#what-it-covers$/);
+});
+
+test("once stopped, the site says so: the status bar, the overview and the diagram, in the past tense", async ({ page }) => {
+  await page.goto("http://localhost:4173/Earnings-Watch/");
+  await expect(page.locator("header.status")).toContainText("Pipeline stopped. Final export 2026-11-19 06:05 UTC");
+  await expect(page.locator("header.status .ok")).toHaveCount(0); // no "running" dot
+  await expect(page.getByRole("heading", { name: "How these numbers got here" })).toBeVisible();
+  await expect(page.locator("main")).toContainText("It has since been shut down: these are its final numbers.");
+  await page.goto("http://localhost:4173/Earnings-Watch/pipeline/");
+  await expect(page.locator(".diagram figcaption")).toContainText("Airflow 3 on one EC2 host started each step");
+  await expect(page.locator(".defs")).toContainText("The record runs from September 1 to November 18, 2026. Each export records the days before it, so the pipeline's last morning, December 5, 2026, is not in it.");
 });

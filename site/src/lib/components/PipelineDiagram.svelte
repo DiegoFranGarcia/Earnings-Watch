@@ -1,7 +1,9 @@
 <script>
   // How it works: the steps in order, Airflow as the band above them that starts each one, and
   // the check that decides whether this site changes. Drawn left to right on a wide screen and top
-  // to bottom on a narrow one (two SVGs, one shown); colours follow the theme.
+  // to bottom on a narrow one (two SVGs, one shown); colours follow the theme. In the past tense
+  // once the pipeline has stopped (RETIRED_ON).
+  import { RETIRED_ON } from "#lib/pipeline.js";
 
   /** The steps, in order. @type {{ name: string, lines: string[], kind?: "gate" | "live" }[]} */
   const STEPS = [
@@ -13,10 +15,18 @@
     { name: "Every check passes?", lines: ["no: the site keeps", "its last good data"], kind: "gate" },
     { name: "This site", lines: ["exported as Parquet,", "built on GitHub Pages"], kind: "live" },
   ];
-  const BAND = [
-    "Airflow 3 on one EC2 host starts each step when the one before it lands its data: the daily index at 06:00 UTC,",
-    "the quarterly data sets on each quarter's first day. A failed task retries, then alerts on Discord.",
-  ];
+  const BAND = RETIRED_ON
+    ? [
+        "Airflow 3 on one EC2 host started each step when the one before it landed its data: the daily index at 06:00 UTC,",
+        "the quarterly data sets on each quarter's first day. A failed task retried, then alerted on Discord.",
+      ]
+    : [
+        "Airflow 3 on one EC2 host starts each step when the one before it lands its data: the daily index at 06:00 UTC,",
+        "the quarterly data sets on each quarter's first day. A failed task retries, then alerts on Discord.",
+      ];
+  const NARROW_BAND = RETIRED_ON
+    ? ["Airflow 3, on one EC2 host, started", "each step when the one before landed", "its data. Failed tasks retried, then", "alerted on Discord."]
+    : ["Airflow 3, on one EC2 host, starts", "each step when the one before lands", "its data. Failed tasks retry, then", "alert on Discord."];
   const AUDIT = "AUDIT, in Snowflake: every task try, test result, volume check and cost. This page is built from it.";
 
   // The wide drawing.
@@ -70,10 +80,9 @@
       </marker>
     </defs>
     <rect class="band" x="10" y="10" width="340" height="88" />
-    <text class="band-t" x="22" y="32">Airflow 3, on one EC2 host, starts</text>
-    <text class="band-t" x="22" y="50">each step when the one before lands</text>
-    <text class="band-t" x="22" y="68">its data. Failed tasks retry, then</text>
-    <text class="band-t" x="22" y="86">alert on Discord.</text>
+    {#each NARROW_BAND as line, j (j)}
+      <text class="band-t" x="22" y={32 + j * 18}>{line}</text>
+    {/each}
     <line class="tick" x1="26" y1="98" x2="26" y2={y(STEPS.length - 1) + N.h / 2} />
     {#each STEPS as s, i (s.name)}
       <line class="tick" x1="26" y1={y(i) + N.h / 2} x2={N.left} y2={y(i) + N.h / 2} />

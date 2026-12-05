@@ -4,17 +4,27 @@
   // code) belongs to the Pipeline page.
   import { utcTime } from "#lib/format.js";
   import { link } from "#lib/pages.js";
+  import { RETIRED_ON, longDate } from "#lib/pipeline.js";
 
   /** @type {{ exportedAt: string }} */
   let { exportedAt } = $props();
 </script>
 
 <section class="section">
-  <h2>How these numbers get here</h2>
-  <p class="lede prose">
-    Every morning the pipeline downloads new filings, rebuilds and tests the models, and republishes
-    this site. If any test fails, the site keeps its last good data.
-  </p>
+  {#if RETIRED_ON}
+    <h2>How these numbers got here</h2>
+    <p class="lede prose">
+      Every business-day morning until {longDate(RETIRED_ON)}, the pipeline downloaded new filings,
+      rebuilt and tested the models, and republished this site. If any test failed, the site kept its
+      last good data. It has since been shut down: these are its final numbers.
+    </p>
+  {:else}
+    <h2>How these numbers get here</h2>
+    <p class="lede prose">
+      Every morning the pipeline downloads new filings, rebuilds and tests the models, and republishes
+      this site. If any test fails, the site keeps its last good data.
+    </p>
+  {/if}
   <ol class="flow">
     <li class="stage"><b>SEC EDGAR</b><span>filings, daily</span></li>
     <li class="stage"><b>S3</b><span>raw files, as published</span></li>
