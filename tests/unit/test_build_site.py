@@ -299,3 +299,45 @@ def test_main_adds_the_app_or_reports_why_not(tmp_path, capsys) -> None:
 def test_main_needs_a_bucket_to_build_from_an_export(tmp_path) -> None:
     with pytest.raises(SystemExit):
         build_site.main(["--out", str(tmp_path / "_site")])
+
+
+def archive_with(pointer: dict, root: Path, docs: bytes = DOCS) -> Path:
+    """An export kept in a folder, as archive/final-export holds the final one."""
+    root.mkdir()
+    (root / "manifest.json").write_text(json.dumps(pointer))
+    (root / "dbt-docs.html").write_bytes(docs)
+    for t in build_site.TABLES:
+        (root / f"{t}.parquet").write_bytes(TABLE)
+    return root
+
+
+def test_the_kept_export_builds_the_same_site_as_the_bucket(tmp_path) -> None:
+    from_bucket, from_archive = tmp_path / "a", tmp_path / "b"
+    build_site.build("b", "", from_bucket, download=bucket_with(manifest()))
+    root = archive_with(manifest(), tmp_path / "kept")
+    assert build_site.main(["--archive", str(root), "--out", str(from_archive)]) == 0
+
+    def tree(top: Path) -> dict[str, bytes]:
+        return {str(p.relative_to(top)): p.read_bytes() for p in top.rglob("*") if p.is_file()}
+
+    assert tree(from_archive) == tree(from_bucket)
+
+
+def test_a_kept_file_that_does_not_match_its_manifest_stops_the_build(tmp_path, capsys) -> None:
+    root = archive_with(manifest(), tmp_path / "kept", docs=b"<html>altered</html>")
+    assert build_site.main(["--archive", str(root), "--out", str(tmp_path / "_site")]) == 1
+    assert "NOT DEPLOYED: dbt-docs.html does not match its manifest" in capsys.readouterr().err
+
+
+def test_a_kept_export_missing_a_file_stops_the_build(tmp_path, capsys) -> None:
+    root = archive_with(manifest(), tmp_path / "kept")
+    (root / "export_screener.parquet").unlink()
+    assert build_site.main(["--archive", str(root), "--out", str(tmp_path / "_site")]) == 1
+    assert "has no export_screener.parquet" in capsys.readouterr().err
+
+
+def test_the_kept_export_is_built_alone(tmp_path) -> None:
+    root = archive_with(manifest(), tmp_path / "kept")
+    for extra in (["--bucket", "lake"], ["--export", FOLDER]):
+        with pytest.raises(SystemExit):
+            build_site.main(["--archive", str(root), "--out", str(tmp_path / "_site"), *extra])
