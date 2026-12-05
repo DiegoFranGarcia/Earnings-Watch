@@ -1,5 +1,6 @@
 <script>
   import { dbtDocs } from "#lib/pages.js";
+  import { tense } from "#lib/pipeline.js";
   import FlaggedTable from "#lib/components/FlaggedTable.svelte";
   import Hero from "#lib/components/Hero.svelte";
   import PipelineStrip from "#lib/components/PipelineStrip.svelte";
@@ -11,7 +12,7 @@
 
 <svelte:head>
   <title>EarningsWatch: profits their cash doesn't back up</title>
-  <meta name="description" content="A daily screen of US public companies whose rising profits their operating cash flow doesn't back up, built from SEC filings by a tested data pipeline." />
+  <meta name="description" content="{tense("A daily screen", "A screen")} of US public companies whose rising profits their operating cash flow doesn't back up, built from SEC filings by a tested data pipeline." />
 </svelte:head>
 
 <main>

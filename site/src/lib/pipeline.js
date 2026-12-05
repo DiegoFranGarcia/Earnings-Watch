@@ -9,7 +9,7 @@
  * morning ("YYYY-MM-DD") once it has stopped. The page's status line and tense follow it.
  * @type {string | null}
  */
-export const RETIRED_ON = null;
+export const RETIRED_ON = "2026-12-05";
 
 const REPO = "https://github.com/DiegoFranGarcia/Earnings-Watch/blob/main/";
 
@@ -61,7 +61,7 @@ export const EVENTS = [
   {
     date: "2026-11-05",
     kind: "incident",
-    text: "A day of SEC filings was never loaded: the run failed before alerts existed. Found and repaired on November 21; every morning now checks the last four weeks.",
+    text: "A day of SEC filings was never loaded: the run failed before alerts existed. Found and repaired on November 21; from then on, every morning checked the last four weeks.",
     href: `${REPO}docs/incidents/2026-11-05.md`,
   },
   {
@@ -182,13 +182,26 @@ export function summarize(days) {
 }
 
 /**
+ * "November 19 to December 4, 2026", or with both years when they differ.
+ * @param {string} first @param {string} last
+ */
+export function dateRange(first, last) {
+  const a = longDate(first);
+  const b = longDate(last);
+  return first.slice(0, 4) === last.slice(0, 4) ? `${a.replace(/, \d{4}$/, "")} to ${b}` : `${a} to ${b}`;
+}
+
+/**
  * The status line, in the present tense while the pipeline runs and the past once it has stopped.
+ * Stopped, it names the record's last day too: each export records the days before it, so the
+ * last morning itself is not in the record.
  * @param {string} first the first day of the record
+ * @param {string} last the last day of the record
  * @param {string | null} retiredOn
  */
-export function statusLine(first, retiredOn = RETIRED_ON) {
+export function statusLine(first, last, retiredOn = RETIRED_ON) {
   return retiredOn
-    ? `Ran every business-day morning until ${longDate(retiredOn)}. Complete record from ${longDate(first)}.`
+    ? `Ran every business-day morning until ${longDate(retiredOn)}. Complete record from ${dateRange(first, last)}.`
     : `Runs every business-day morning. Complete record since ${longDate(first)}.`;
 }
 

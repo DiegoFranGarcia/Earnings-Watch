@@ -1,6 +1,7 @@
 <script>
   import { day, utcTime } from "#lib/format.js";
   import { link } from "#lib/pages.js";
+  import { RETIRED_ON } from "#lib/pipeline.js";
 
   /** @type {{ status: { exported_at: string, through: string, newest: string } }} */
   let { status } = $props();
@@ -26,7 +27,11 @@
   <span title="The newest quarter in the data ends {status.newest}">
     <span class="hide-sm">Most companies have reported through</span><span class="show-sm">Data to</span>{" "}<span data-testid="through">{status.through}</span>
   </span>
-  <span class="ok"><span class="hide-sm">Pipeline checked {day(status.exported_at)}</span>{" "}{utcTime(status.exported_at)}</span>
+  {#if RETIRED_ON}
+    <span><span class="hide-sm">Pipeline stopped. Final export {day(status.exported_at)}</span>{" "}{utcTime(status.exported_at)}</span>
+  {:else}
+    <span class="ok"><span class="hide-sm">Pipeline checked {day(status.exported_at)}</span>{" "}{utcTime(status.exported_at)}</span>
+  {/if}
   <button class="theme" type="button" onclick={toggle} aria-pressed={theme === "dark"}>
     {theme === "dark" ? "Paper" : "Terminal"}
   </button>
