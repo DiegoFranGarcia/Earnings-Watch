@@ -20,6 +20,36 @@ CVE-2026-112936 | filelock | 2027-02-15 | Lock files in a single-user container 
 CVE-2026-112938 | filelock | 2027-02-15 | Lock files in a single-user container or developer machine; the fix needs major version 4.
 CVE-2026-112939 | filelock | 2027-02-15 | Lock files in a single-user container or developer machine; the fix needs major version 4.
 CVE-2026-112940 | filelock | 2027-02-15 | Lock files in a single-user container or developer machine; the fix needs major version 4.
+CVE-2026-144333 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144334 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144335 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144336 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144338 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144339 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144340 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144342 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144349 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144350 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144351 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144352 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144353 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144381 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144382 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144383 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144384 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144385 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144386 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144387 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144388 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144389 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144391 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144392 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144393 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144394 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144395 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144403 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144404 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
+CVE-2026-144405 | filelock | 2027-03-05 | Lock files in single-user containers and on a developer machine: no other local user can race them. Fixed in 4.3.0.
 CVE-2026-114603 | opentelemetry-api | 2027-02-15 | Tracing and metrics export are off; its packages upgrade in lockstep.
 CVE-2026-126360 | opentelemetry-api | 2027-02-15 | Tracing and metrics export are off; its packages upgrade in lockstep.
 PYSEC-2026-1795 | pip | 2027-02-15 | The package installer; nothing installs packages at runtime.
